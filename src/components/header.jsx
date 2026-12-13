@@ -1,9 +1,15 @@
 import { ArrowRight, MessageCircle } from "lucide-react";
 
-const stats = [
-  { value: "250+", label: "Projects delivered" },
-  { value: "120+", label: "Happy clients" },
-  { value: "98%", label: "Client retention" },
+// Placeholder brand names. Replace with your real client / partner names (or logo images) anytime.
+const brands = [
+  "Meta",
+  "Google Ads",
+  "Instagram",
+  "Facebook",
+  "YouTube",
+  "LinkedIn",
+  "WhatsApp",
+  "Google Search",
 ];
 
 const HeroSection = () => (
@@ -15,6 +21,18 @@ const HeroSection = () => (
         "radial-gradient(circle 900px at 80% 20%, rgba(37,99,235,0.18), transparent 60%)",
     }}
   >
+    {/* Marquee animation (self-contained) */}
+    <style>{`
+      @keyframes bk-marquee {
+        from { transform: translateX(0); }
+        to { transform: translateX(-50%); }
+      }
+      .bk-marquee-track { animation: bk-marquee 32s linear infinite; }
+      @media (prefers-reduced-motion: reduce) {
+        .bk-marquee-track { animation: none; }
+      }
+    `}</style>
+
     <div className="mx-auto flex w-full max-w-[1669px] flex-1 flex-col justify-center pb-16 pt-36">
       <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8ba5ca]">
         Results-driven digital marketing
@@ -51,23 +69,33 @@ const HeroSection = () => (
       </div>
     </div>
 
-    {/* Stats strip */}
-    <div className="mx-auto w-full max-w-[1669px] border-t border-white/[0.14]">
-      <dl className="grid grid-cols-3">
-        {stats.map((s, i) => (
-          <div
-            key={s.label}
-            className={`py-6 md:py-8 ${i > 0 ? "border-l border-white/[0.14] pl-5 md:pl-10" : ""}`}
-          >
-            <dt className="font-heading text-[clamp(1.5rem,3vw,2.75rem)] font-medium leading-none tracking-[-0.04em] text-white">
-              {s.value}
-            </dt>
-            <dd className="mt-2 text-[11px] uppercase tracking-[0.14em] text-[#8ba5ca]">
-              {s.label}
-            </dd>
-          </div>
-        ))}
-      </dl>
+    {/* Brand marquee (not clickable) */}
+    <div className="mx-auto w-full max-w-[1669px] select-none border-t border-white/[0.14] py-8">
+      <p className="mb-6 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#7e8797]">
+        Platforms we work with
+      </p>
+
+      <div
+        className="pointer-events-none overflow-hidden"
+        aria-hidden="true"
+        style={{
+          WebkitMaskImage:
+            "linear-gradient(to right, transparent, #000 10%, #000 90%, transparent)",
+          maskImage:
+            "linear-gradient(to right, transparent, #000 10%, #000 90%, transparent)",
+        }}
+      >
+        <div className="bk-marquee-track flex w-max items-center">
+          {[...brands, ...brands].map((name, i) => (
+            <span
+              key={`${name}-${i}`}
+              className="mr-16 whitespace-nowrap font-heading text-[clamp(1.1rem,1.7vw,1.6rem)] font-semibold tracking-[-0.03em] text-white/50 md:mr-24"
+            >
+              {name}
+            </span>
+          ))}
+        </div>
+      </div>
     </div>
   </section>
 );
