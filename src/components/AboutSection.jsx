@@ -12,6 +12,10 @@ const fadeUp = {
   }),
 };
 
+// Free-to-use photo (Pexels). To use your own: put it in /public and set IMAGE_SRC="/your-photo.jpg"
+const IMAGE_SRC =
+  "https://images.pexels.com/photos/6476260/pexels-photo-6476260.jpeg?auto=compress&cs=tinysrgb&w=1600";
+
 const sideStats = [
   { value: "120+", label: "Happy Clients" },
   { value: "98%", label: "Client Retention" },
@@ -79,17 +83,22 @@ const AboutSection = () => (
         viewport={{ once: true, margin: "-80px" }}
         className="mt-20 grid min-h-[520px] overflow-hidden bg-navy-2 md:mt-28 lg:h-[620px] lg:grid-cols-[2.125fr_1fr]"
       >
-        {/* Left: abstract blue light + stats */}
-        <div
-          className="relative min-h-[300px] overflow-hidden"
-          style={{
-            background:
-              "radial-gradient(circle at 20% 30%, rgba(37,99,235,0.55), transparent 45%), radial-gradient(circle at 70% 85%, rgba(20,91,219,0.35), transparent 50%), linear-gradient(135deg, #06162d, #0a2348)",
-          }}
-        >
-          <div className="absolute left-[11%] top-0 h-full w-[7%] bg-[rgba(30,90,255,0.35)]" />
-          <div className="absolute left-[46%] top-0 h-full w-px bg-[#2f6bff]" />
-          <div className="absolute left-[50%] top-0 h-full w-[9%] bg-[rgba(25,70,220,0.45)]" />
+        {/* Left: photo + stats */}
+        <div className="relative min-h-[320px] overflow-hidden">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={IMAGE_SRC}
+            alt="BrandKural team planning digital marketing strategy"
+            className="absolute inset-0 h-full w-full object-cover"
+            loading="lazy"
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(to top, rgba(6,22,45,0.92) 0%, rgba(6,22,45,0.45) 45%, rgba(6,22,45,0.15) 100%)",
+            }}
+          />
 
           <div className="absolute bottom-8 left-8 flex gap-12 md:bottom-10 md:left-12 md:gap-16">
             {sideStats.map((s) => (
@@ -97,7 +106,7 @@ const AboutSection = () => (
                 <p className="font-heading text-[clamp(2.4rem,4vw,4rem)] font-medium leading-none tracking-[-0.06em] text-white">
                   {s.value}
                 </p>
-                <p className="mt-3 text-[10px] uppercase tracking-[0.17em] text-white/65">
+                <p className="mt-3 text-[10px] uppercase tracking-[0.17em] text-white/75">
                   {s.label}
                 </p>
               </div>
