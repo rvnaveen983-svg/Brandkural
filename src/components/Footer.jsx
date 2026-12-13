@@ -1,44 +1,50 @@
-import { ArrowUpRight, Mail, MessageCircle } from "lucide-react";
+import { ArrowUpRight, Mail, MessageCircle, Phone } from "lucide-react";
 import BrandLogo from "./BrandLogo";
 
 const EMAIL = "brandkural1109@gmail.com";
+const PHONE_DISPLAY = "+91 6382700550";
+const PHONE_LINK = "tel:+916382700550";
+
+const columns = [
+  {
+    title: "Digital Marketing",
+    links: [
+      { label: "Social Media Marketing", href: "#services" },
+      { label: "Meta & Google Ads", href: "#services" },
+      { label: "SEO Optimization", href: "#services" },
+    ],
+  },
+  {
+    title: "Web & Branding",
+    links: [
+      { label: "Website Development", href: "#services" },
+      { label: "Branding & Creative Design", href: "#services" },
+    ],
+  },
+  {
+    title: "Quick Links",
+    links: [
+      { label: "About", href: "#about" },
+      { label: "Services", href: "#services" },
+      { label: "Why us", href: "#why-us" },
+      { label: "Contact", href: "#contact" },
+    ],
+  },
+];
+
+const linkClass =
+  "text-[15px] text-[#cbd8eb] no-underline transition-colors duration-200 hover:text-white";
 
 const Footer = () => {
   const whatsappUrl = `https://wa.me/916382700550?text=${encodeURIComponent(
     "Hi, I'd like to know more about your services!"
   )}`;
 
-  const links = [
-    { href: "#about", label: "About" },
-    { href: "#services", label: "Services" },
-    { href: "#why-us", label: "Why us" },
-    { href: "#contact", label: "Contact" },
-  ];
-
   return (
     <footer className="relative overflow-hidden border-t border-white/[0.14] bg-ink px-6 font-body text-white md:px-[5vw]">
       <div className="mx-auto max-w-[1669px]">
-        {/* Top row: logo + back to top */}
-        <div className="flex items-center justify-between pt-14 md:pt-16">
-          <a href="#home" className="flex items-center gap-3 no-underline">
-            <BrandLogo size={38} />
-            <span className="font-heading text-[18.4px] font-extrabold tracking-[-0.04em] text-white">
-              BrandKural
-              <sup className="ml-0.5 text-[7px] font-bold text-[#8a96a8]">®</sup>
-            </span>
-          </a>
-
-          <a
-            href="#home"
-            className="inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#abb6c7] no-underline transition-colors duration-200 hover:text-white"
-          >
-            Back to top
-            <ArrowUpRight size={18} />
-          </a>
-        </div>
-
         {/* Centered heading + tagline */}
-        <div className="pb-20 pt-16 text-center md:pb-24 md:pt-20">
+        <div className="pb-16 pt-20 text-center md:pb-20 md:pt-24">
           <h2 className="mx-auto font-heading text-[clamp(2.2rem,4.6vw,5rem)] font-medium leading-[1] tracking-[-0.055em] text-white">
             Helping businesses
             <br />
@@ -51,55 +57,81 @@ const Footer = () => {
           </p>
         </div>
 
-        {/* Columns: Explore + Connect */}
-        <div className="flex flex-col items-center gap-12 border-t border-white/[0.14] py-12 sm:flex-row sm:items-start sm:justify-center sm:gap-24 md:gap-40">
-          <div className="text-center sm:text-left">
-            <h4 className="mb-5 text-[10px] font-semibold uppercase tracking-[0.17em] text-[#7e8797]">
-              Explore
-            </h4>
-            <ul className="list-none space-y-3 text-sm">
-              {links.map((l) => (
-                <li key={l.href}>
-                  <a
-                    href={l.href}
-                    className="text-[#cbd8eb] no-underline transition-colors duration-200 hover:text-white"
-                  >
-                    {l.label}
-                  </a>
-                </li>
-              ))}
+        {/* Main footer grid */}
+        <div className="grid gap-12 border-t border-white/[0.14] py-14 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr] lg:gap-10">
+          {/* Brand + contact */}
+          <div>
+            <a href="#home" className="inline-flex items-center gap-3 no-underline">
+              <BrandLogo size={52} />
+              <span className="font-heading text-[24px] font-extrabold tracking-[-0.04em] text-white">
+                BrandKural
+                <sup className="ml-0.5 text-[8px] font-bold text-[#8a96a8]">®</sup>
+              </span>
+            </a>
+
+            <ul className="mt-8 list-none space-y-4">
+              <li>
+                <a
+                  href={PHONE_LINK}
+                  className="flex items-center gap-3 text-[15px] font-semibold text-white no-underline"
+                >
+                  <Phone size={17} className="shrink-0 text-[#4f91ff]" />
+                  {PHONE_DISPLAY}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`mailto:${EMAIL}`}
+                  className="flex items-center gap-3 break-all text-[15px] font-semibold text-white no-underline"
+                >
+                  <Mail size={17} className="shrink-0 text-[#4f91ff]" />
+                  {EMAIL}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3 text-[15px] font-semibold text-white no-underline"
+                >
+                  <MessageCircle size={17} className="shrink-0 text-[#4f91ff]" />
+                  Chat on WhatsApp
+                </a>
+              </li>
             </ul>
           </div>
 
-          <div className="text-center sm:text-left">
-            <h4 className="mb-5 text-[10px] font-semibold uppercase tracking-[0.17em] text-[#7e8797]">
-              Connect
-            </h4>
-            <div className="space-y-3 text-sm">
-              <a
-                href={`mailto:${EMAIL}`}
-                className="flex items-center justify-center gap-3 text-[#cbd8eb] no-underline transition-colors duration-200 hover:text-white sm:justify-start"
-              >
-                <Mail size={16} className="shrink-0 text-[#4f91ff]" />
-                {EMAIL}
-              </a>
-
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-3 text-[#cbd8eb] no-underline transition-colors duration-200 hover:text-white sm:justify-start"
-              >
-                <MessageCircle size={16} className="shrink-0 text-[#4f91ff]" />
-                Chat on WhatsApp
-              </a>
+          {/* Link columns */}
+          {columns.map((col) => (
+            <div key={col.title}>
+              <h4 className="font-heading text-[19px] font-bold tracking-[-0.02em] text-white">
+                {col.title}
+              </h4>
+              <ul className="mt-6 list-none space-y-4">
+                {col.links.map((l) => (
+                  <li key={l.label}>
+                    <a href={l.href} className={linkClass}>
+                      {l.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
-          </div>
+          ))}
         </div>
 
         {/* Bottom bar */}
-        <div className="border-t border-white/[0.14] py-6 text-center text-xs text-[#7e8797]">
-          © {new Date().getFullYear()} BrandKural. All rights reserved.
+        <div className="flex flex-col items-center justify-between gap-4 border-t border-white/[0.14] py-6 text-xs text-[#7e8797] sm:flex-row">
+          <p>© {new Date().getFullYear()} BrandKural. All rights reserved.</p>
+
+          <a
+            href="#home"
+            className="inline-flex items-center gap-2 font-semibold uppercase tracking-[0.12em] text-[#abb6c7] no-underline transition-colors duration-200 hover:text-white"
+          >
+            Back to top
+            <ArrowUpRight size={16} />
+          </a>
         </div>
       </div>
     </footer>
