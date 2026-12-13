@@ -3,6 +3,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { Mail, MessageCircle } from "lucide-react";
+import BrandLogo from "./BrandLogo";
 
 const serif = "'Playfair Display', Georgia, serif";
 const sans = "'Inter', sans-serif";
@@ -110,16 +111,7 @@ const HeroSection = () => {
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-            <span
-              style={{
-                display: "block",
-                width: "18px",
-                height: "18px",
-                borderRadius: "9px",
-                border: "3.5px solid #3b82f6",
-                transform: "rotate(-35deg)",
-              }}
-            />
+            <BrandLogo size={30} />
             <span
               style={{
                 fontSize: "15px",
