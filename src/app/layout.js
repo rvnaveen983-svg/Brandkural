@@ -1,6 +1,7 @@
 import Script from "next/script";
 import Navbar from "@/components/navbar";
 import Footer from "../components/Footer";
+import FloatingContact from "@/components/FloatingContact";
 import "./globals.css";
 
 export default function RootLayout({ children }) {
@@ -29,6 +30,7 @@ export default function RootLayout({ children }) {
         <Navbar /> {/* ✅ Shows on every page */}
         <main>{children}</main>
         <Footer />
+        <FloatingContact /> {/* WhatsApp + Mail buttons, hidden at footer */}
       </body>
     </html>
   );
