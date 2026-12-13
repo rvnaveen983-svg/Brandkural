@@ -1,4 +1,5 @@
 import { ArrowUpRight, Mail, MessageCircle } from "lucide-react";
+import BrandLogo from "./BrandLogo";
 
 const Footer = () => {
   const whatsappUrl = `https://wa.me/916382700550?text=${encodeURIComponent(
@@ -21,7 +22,7 @@ const Footer = () => {
             href="#home"
             className="flex items-center gap-3 no-underline"
           >
-            <span className="block h-[25px] w-[25px] -rotate-[35deg] rounded-[12.5px] border-[4.8px] border-brand" />
+            <BrandLogo size={38} />
             <span className="font-heading text-[18.4px] font-extrabold tracking-[-0.04em] text-white">
               BrandKural
               <sup className="ml-0.5 text-[7px] font-bold text-[#8a96a8]">®</sup>
