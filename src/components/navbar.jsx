@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowDownRight, Menu, X } from "lucide-react";
+import BrandLogo from "./BrandLogo";
 
 const links = [
   { href: "#about", label: "About" },
@@ -24,7 +25,7 @@ const Navbar = () => {
       >
         {/* Logo */}
         <a href="#home" className="flex items-center gap-3 no-underline">
-          <span className="block h-[25px] w-[25px] -rotate-[35deg] rounded-[12.5px] border-[4.8px] border-brand" />
+          <BrandLogo size={38} />
           <span className="font-heading text-[18.4px] font-extrabold tracking-[-0.04em] text-white">
             BrandKural
             <sup className="ml-0.5 text-[7px] font-bold text-[#8a96a8]">®</sup>
