@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ArrowRight, MessageCircle } from "lucide-react";
 
 // Placeholder brand names. Replace with your real client / partner names (or logo images) anytime.
@@ -15,12 +16,34 @@ const brands = [
 const HeroSection = () => (
   <section
     id="home"
-    className="relative flex min-h-[100svh] flex-col bg-navy px-6 font-body md:px-[5vw]"
-    style={{
-      backgroundImage:
-        "radial-gradient(circle 900px at 80% 20%, rgba(37,99,235,0.18), transparent 60%)",
-    }}
+    className="relative flex min-h-[100svh] flex-col overflow-hidden bg-navy px-6 font-body md:px-[5vw]"
   >
+    {/* Background image (file: /public/hero.jpg) */}
+    <Image
+      src="/hero.jpg"
+      alt="brandkural"
+      fill
+      priority
+      sizes="100vw"
+      className="object-cover object-[72%_center] text-transparent"
+    />
+
+    {/* Readability overlays */}
+    <div
+      className="absolute inset-0"
+      style={{
+        background:
+          "linear-gradient(90deg, rgba(6,22,45,0.88) 0%, rgba(6,22,45,0.6) 42%, rgba(6,22,45,0.12) 100%)",
+      }}
+    />
+    <div
+      className="absolute inset-0"
+      style={{
+        background:
+          "linear-gradient(to top, rgba(6,22,45,0.92) 0%, rgba(6,22,45,0) 38%)",
+      }}
+    />
+
     {/* Marquee animation (self-contained) */}
     <style>{`
       @keyframes bk-marquee {
@@ -33,8 +56,8 @@ const HeroSection = () => (
       }
     `}</style>
 
-    <div className="mx-auto flex w-full max-w-[1669px] flex-1 flex-col justify-center pb-16 pt-36">
-      <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8ba5ca]">
+    <div className="relative z-10 mx-auto flex w-full max-w-[1669px] flex-1 flex-col justify-center pb-16 pt-36">
+      <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#a9bddb]">
         Results-driven digital marketing
       </p>
 
@@ -43,7 +66,7 @@ const HeroSection = () => (
         <span className="text-brand">powerful digital marketing.</span>
       </h1>
 
-      <p className="mt-8 max-w-[560px] text-base leading-[1.7] text-[#aeb9c9] md:text-lg">
+      <p className="mt-8 max-w-[560px] text-base leading-[1.7] text-[#c3cedd] md:text-lg">
         From strategy to execution, we help brands grow, generate quality leads
         and dominate online with performance-focused marketing.
       </p>
@@ -70,8 +93,8 @@ const HeroSection = () => (
     </div>
 
     {/* Brand marquee (not clickable) */}
-    <div className="mx-auto w-full max-w-[1669px] select-none border-t border-white/[0.14] py-8">
-      <p className="mb-6 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#7e8797]">
+    <div className="relative z-10 mx-auto w-full max-w-[1669px] select-none border-t border-white/[0.18] py-8">
+      <p className="mb-6 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#9fb0c8]">
         Platforms we work with
       </p>
 
@@ -89,7 +112,7 @@ const HeroSection = () => (
           {[...brands, ...brands].map((name, i) => (
             <span
               key={`${name}-${i}`}
-              className="mr-16 whitespace-nowrap font-heading text-[clamp(1.1rem,1.7vw,1.6rem)] font-semibold tracking-[-0.03em] text-white/50 md:mr-24"
+              className="mr-16 whitespace-nowrap font-heading text-[clamp(1.1rem,1.7vw,1.6rem)] font-semibold tracking-[-0.03em] text-white/60 md:mr-24"
             >
               {name}
             </span>
