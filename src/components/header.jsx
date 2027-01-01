@@ -18,15 +18,19 @@ const HeroSection = () => (
     id="home"
     className="relative flex min-h-[100svh] flex-col overflow-hidden bg-navy px-6 font-body md:px-[5vw]"
   >
-    {/* Background image (file: /public/hero.jpg) */}
-    <Image
-      src="/hero.jpg"
-      alt="brandkural"
-      fill
-      priority
-      sizes="100vw"
-      className="object-cover object-[72%_center] text-transparent"
-    />
+    {/* Background image (file: /public/hero.jpg).
+        Wrapper is 110% wide and anchored left, so the picture shifts slightly to the right.
+        To move it more: raise w-[110%] (e.g. w-[115%]). To move it back: lower it to w-full. */}
+    <div className="absolute inset-y-0 left-0 w-[110%]">
+      <Image
+        src="/hero.jpg"
+        alt="brandkural"
+        fill
+        priority
+        sizes="110vw"
+        className="object-cover object-[60%_75%] text-transparent"
+      />
+    </div>
 
     {/* Readability overlays */}
     <div
