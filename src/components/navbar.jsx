@@ -5,11 +5,13 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ArrowDownRight, Menu, X } from "lucide-react";
 import BrandLogo from "./BrandLogo";
 
+// "/#section" links work from every page (home + /classes)
 const links = [
-  { href: "#about", label: "About" },
-  { href: "#services", label: "Services" },
-  { href: "#why-us", label: "Why us" },
-  { href: "#contact", label: "Contact" },
+  { href: "/#about", label: "About" },
+  { href: "/#services", label: "Services" },
+  { href: "/#why-us", label: "Why us" },
+  { href: "/classes", label: "Classes" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 const Navbar = () => {
@@ -24,7 +26,7 @@ const Navbar = () => {
         className="relative mx-auto flex h-24 max-w-[1669px] items-center justify-between border-b border-white/[0.12]"
       >
         {/* Logo */}
-        <a href="#home" className="flex items-center gap-3 no-underline">
+        <a href="/" className="flex items-center gap-3 no-underline">
           <BrandLogo size={38} />
           <span className="font-heading text-[18.4px] font-extrabold tracking-[-0.04em] text-white">
             BrandKural
@@ -48,7 +50,7 @@ const Navbar = () => {
 
         {/* Right action */}
         <a
-          href="#contact"
+          href="/#contact"
           className="group hidden items-center gap-2 text-[12.5px] font-semibold text-white no-underline md:flex"
         >
           Free consultation
@@ -92,7 +94,7 @@ const Navbar = () => {
               </ul>
 
               <a
-                href="#contact"
+                href="/#contact"
                 onClick={() => setOpen(false)}
                 className="block rounded-[3px] bg-brand-deep py-3 text-center text-sm font-semibold text-white no-underline"
               >
