@@ -5,29 +5,31 @@ const EMAIL = "brandkural1109@gmail.com";
 const PHONE_DISPLAY = "+91 6382700550";
 const PHONE_LINK = "tel:+916382700550";
 
+// "/#section" links work from every page (home + /classes)
 const columns = [
   {
     title: "Digital Marketing",
     links: [
-      { label: "Social Media Marketing", href: "#services" },
-      { label: "Meta & Google Ads", href: "#services" },
-      { label: "SEO Optimization", href: "#services" },
+      { label: "Social Media Marketing", href: "/#services" },
+      { label: "Meta & Google Ads", href: "/#services" },
+      { label: "SEO Optimization", href: "/#services" },
     ],
   },
   {
     title: "Web & Branding",
     links: [
-      { label: "Website Development", href: "#services" },
-      { label: "Branding & Creative Design", href: "#services" },
+      { label: "Website Development", href: "/#services" },
+      { label: "Branding & Creative Design", href: "/#services" },
     ],
   },
   {
     title: "Quick Links",
     links: [
-      { label: "About", href: "#about" },
-      { label: "Services", href: "#services" },
-      { label: "Why us", href: "#why-us" },
-      { label: "Contact", href: "#contact" },
+      { label: "About", href: "/#about" },
+      { label: "Services", href: "/#services" },
+      { label: "Why us", href: "/#why-us" },
+      { label: "Classes", href: "/classes" },
+      { label: "Contact", href: "/#contact" },
     ],
   },
 ];
@@ -61,7 +63,7 @@ const Footer = () => {
         <div className="grid gap-12 border-t border-white/[0.14] py-14 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr] lg:gap-10">
           {/* Brand + contact */}
           <div>
-            <a href="#home" className="inline-flex items-center gap-3 no-underline">
+            <a href="/" className="inline-flex items-center gap-3 no-underline">
               <BrandLogo size={52} />
               <span className="font-heading text-[24px] font-extrabold tracking-[-0.04em] text-white">
                 BrandKural
