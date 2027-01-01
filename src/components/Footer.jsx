@@ -5,7 +5,7 @@ const EMAIL = "brandkuralinfo@gmail.com";
 const PHONE_DISPLAY = "+91 6382700550";
 const PHONE_LINK = "tel:+916382700550";
 
-// "/#section" links work from every page (home + /classes)
+// "/#section" links work from every page (home, /classes, /clients)
 const columns = [
   {
     title: "Digital Marketing",
@@ -28,6 +28,7 @@ const columns = [
       { label: "About", href: "/#about" },
       { label: "Services", href: "/#services" },
       { label: "Why us", href: "/#why-us" },
+      { label: "Clients", href: "/clients" },
       { label: "Classes", href: "/classes" },
       { label: "Contact", href: "/#contact" },
     ],
