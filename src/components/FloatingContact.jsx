@@ -6,7 +6,7 @@ import { Mail } from "lucide-react";
 const WHATSAPP_URL = `https://wa.me/916382700550?text=${encodeURIComponent(
   "Hi, I'd like to know more about your services!"
 )}`;
-const EMAIL = "brandkural1109@gmail.com";
+const EMAIL = "brandkuralinfo@gmail.com";
 
 const WhatsAppIcon = () => (
   <svg
