@@ -1,7 +1,7 @@
 import { ArrowUpRight, Mail, MessageCircle, Phone } from "lucide-react";
 import BrandLogo from "./BrandLogo";
 
-const EMAIL = "brandkural1109@gmail.com";
+const EMAIL = "brandkuralinfo@gmail.com";
 const PHONE_DISPLAY = "+91 6382700550";
 const PHONE_LINK = "tel:+916382700550";
 
