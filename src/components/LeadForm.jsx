@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
-const CONTACT_EMAIL = "brandkural1109@gmail.com";
+const CONTACT_EMAIL = "brandkuralinfo@gmail.com";
 
 const serviceOptions = [
   "Social Media Marketing",
