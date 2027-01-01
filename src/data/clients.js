@@ -19,3 +19,11 @@
 // },
 
 export const clients = [];
+
+// YouTube videos shown in the "Our client family" section (Shorts and normal videos both work).
+// Add more by copying the ID from the link:
+//   https://youtube.com/shorts/Ze91S7QGGwk  ->  id: "Ze91S7QGGwk"
+//   https://www.youtube.com/watch?v=XXXXXXXXXXX  ->  id: "XXXXXXXXXXX"
+export const clientVideos = [
+  { id: "Ze91S7QGGwk", title: "BrandKural client video" },
+];
