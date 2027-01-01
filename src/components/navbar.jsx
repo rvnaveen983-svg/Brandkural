@@ -5,11 +5,12 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ArrowDownRight, Menu, X } from "lucide-react";
 import BrandLogo from "./BrandLogo";
 
-// "/#section" links work from every page (home + /classes)
+// "/#section" links work from every page (home, /classes, /clients)
 const links = [
   { href: "/#about", label: "About" },
   { href: "/#services", label: "Services" },
   { href: "/#why-us", label: "Why us" },
+  { href: "/clients", label: "Clients" },
   { href: "/classes", label: "Classes" },
   { href: "/#contact", label: "Contact" },
 ];
@@ -35,7 +36,7 @@ const Navbar = () => {
         </a>
 
         {/* Desktop links */}
-        <ul className="hidden list-none items-center gap-9 md:flex">
+        <ul className="hidden list-none items-center gap-6 md:flex lg:gap-9">
           {links.map(({ href, label }) => (
             <li key={href}>
               <a
@@ -51,7 +52,7 @@ const Navbar = () => {
         {/* Right action */}
         <a
           href="/#contact"
-          className="group hidden items-center gap-2 text-[12.5px] font-semibold text-white no-underline md:flex"
+          className="group hidden items-center gap-2 text-[12.5px] font-semibold text-white no-underline lg:flex"
         >
           Free consultation
           <ArrowDownRight
