@@ -16,7 +16,7 @@ export const metadata = {
 };
 
 const PRICE = "₹2,000";
-const EMAIL = "brandkural1109@gmail.com";
+const EMAIL = "brandkuralinfo@gmail.com";
 
 const whatsappUrl = `https://wa.me/916382700550?text=${encodeURIComponent(
   "Hi, I'm interested in the Digital Marketing classes (₹2,000). Please share the details."
